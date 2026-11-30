@@ -32,7 +32,7 @@ module "upload_checker" {
   function_name   = "${var.name}-${var.environment}-upload-checker"
   description     = "Lambda to check if a file has been uploaded to the S3 bucket"
   handler         = "main.handler"
-  runtime         = "python3.12"
+  runtime         = "python3.14"
   memory_size     = 1024
   timeout         = 300
   architectures   = ["x86_64"]
@@ -167,7 +167,7 @@ module "database_restore" {
   function_name   = "${var.name}-${var.environment}-database-restore"
   description     = "Lambda to restore the database from the backup files in the S3 bucket"
   handler         = "main.handler"
-  runtime         = "python3.12"
+  runtime         = "python3.14"
   memory_size     = 1024
   timeout         = 300
   architectures   = ["x86_64"]
@@ -206,7 +206,7 @@ module "database_restore_status" {
   function_name   = "${var.name}-${var.environment}-database-restore-status"
   description     = "Lambda to check the status of the database restore from S3"
   handler         = "main.handler"
-  runtime         = "python3.12"
+  runtime         = "python3.14"
   memory_size     = 1024
   timeout         = 300
   architectures   = ["x86_64"]
@@ -244,7 +244,7 @@ module "database_export_scanner" {
   function_name   = "${var.name}-${var.environment}-database-export-scanner"
   description     = "Lambda to gather info for db export ${var.name} ${var.environment}"
   handler         = "main.handler"
-  runtime         = "python3.12"
+  runtime         = "python3.14"
   memory_size     = 2048
   timeout         = 900
   architectures   = ["x86_64"]
@@ -287,7 +287,7 @@ module "database_export_processor" {
   function_name   = "${var.name}-${var.environment}-database-export-processor"
   description     = "Lambda to export data for ${var.name} ${var.environment}"
   handler         = "main.handler"
-  runtime         = "python3.12"
+  runtime         = "python3.14"
   memory_size     = var.database_export_processor_memory_size
   timeout         = 900
   architectures   = ["x86_64"]
@@ -331,7 +331,7 @@ module "export_validation_rowcount_updater" {
   function_name   = "${var.name}-${var.environment}-export-validation-rowcount-updater"
   description     = "Lambda to update export validation iceberg table"
   handler         = "main.handler"
-  runtime         = "python3.12"
+  runtime         = "python3.14"
   memory_size     = 2048
   timeout         = 900
   architectures   = ["x86_64"]
@@ -371,7 +371,7 @@ module "transform_output" {
   function_name   = "${var.name}-${var.environment}-transform-output"
   description     = "Lambda to transform the output for table validation"
   handler         = "main.handler"
-  runtime         = "python3.12"
+  runtime         = "python3.14"
   memory_size     = 2048
   timeout         = 900
   architectures   = ["x86_64"]
@@ -403,7 +403,7 @@ module "database_views_scanner" {
   function_name   = "${var.name}-${var.environment}-database-views-scanner"
   description     = "Lambda to get the views from the database"
   handler         = "main.handler"
-  runtime         = "python3.12"
+  runtime         = "python3.14"
   memory_size     = 2048
   timeout         = 900
   architectures   = ["x86_64"]
