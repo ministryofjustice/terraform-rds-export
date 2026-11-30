@@ -190,7 +190,7 @@ module "database_restore" {
   source_path = [{
     path = "${path.module}/lambda_functions/database_restore/"
     commands = [
-      "pip3.12 install --platform=manylinux2014_x86_64 --only-binary=:all: --no-compile --target=. -r requirements.txt",
+      "python3 -m pip install --platform=manylinux2014_x86_64 --implementation=cp --python-version=3.14 --only-binary=:all: --no-compile --target=. -r requirements.txt",
       ":zip",
     ]
   }]
@@ -228,7 +228,7 @@ module "database_restore_status" {
   source_path = [{
     path = "${path.module}/lambda_functions/database_restore_status/"
     commands = [
-      "pip3.12 install --platform=manylinux2014_x86_64 --only-binary=:all: --no-compile --target=. -r requirements.txt",
+      "python3 -m pip install --platform=manylinux2014_x86_64 --implementation=cp --python-version=3.14 --only-binary=:all: --no-compile --target=. -r requirements.txt",
       ":zip",
     ]
   }]
@@ -268,13 +268,13 @@ module "database_export_scanner" {
   source_path = [{
     path = "${path.module}/lambda_functions/database_export_scanner/"
     commands = [
-      "pip3.12 install --platform=manylinux2014_x86_64 --only-binary=:all: --no-compile --target=. -r requirements.txt",
+      "python3 -m pip install --platform=manylinux2014_x86_64 --implementation=cp --python-version=3.14 --only-binary=:all: --no-compile --target=. -r requirements.txt",
       ":zip",
     ]
   }]
 
   layers = [
-    "arn:aws:lambda:${data.aws_region.current.region}:336392948345:layer:AWSSDKPandas-Python312:18"
+    data.aws_ssm_parameter.aws_sdk_pandas_layer.value
   ]
 
   tags = var.tags
@@ -311,13 +311,13 @@ module "database_export_processor" {
   source_path = [{
     path = "${path.module}/lambda_functions/database_export/"
     commands = [
-      "pip3.12 install --platform=manylinux2014_x86_64 --only-binary=:all: --no-compile --target=. -r requirements.txt",
+      "python3 -m pip install --platform=manylinux2014_x86_64 --implementation=cp --python-version=3.14 --only-binary=:all: --no-compile --target=. -r requirements.txt",
       ":zip",
     ]
   }]
 
   layers = [
-    "arn:aws:lambda:${data.aws_region.current.region}:336392948345:layer:AWSSDKPandas-Python312:18"
+    data.aws_ssm_parameter.aws_sdk_pandas_layer.value
   ]
 
   tags = var.tags
@@ -357,7 +357,7 @@ module "export_validation_rowcount_updater" {
   }]
 
   layers = [
-    "arn:aws:lambda:${data.aws_region.current.region}:336392948345:layer:AWSSDKPandas-Python312:18"
+    data.aws_ssm_parameter.aws_sdk_pandas_layer.value
   ]
 
   tags = var.tags
@@ -387,7 +387,7 @@ module "transform_output" {
   }]
 
   layers = [
-    "arn:aws:lambda:${data.aws_region.current.region}:336392948345:layer:AWSSDKPandas-Python312:18"
+    data.aws_ssm_parameter.aws_sdk_pandas_layer.value
   ]
 
   tags = var.tags
@@ -424,13 +424,13 @@ module "database_views_scanner" {
   source_path = [{
     path = "${path.module}/lambda_functions/database_views_scanner/"
     commands = [
-      "pip3.12 install --platform=manylinux2014_x86_64 --only-binary=:all: --no-compile --target=. -r requirements.txt",
+      "python3 -m pip install --platform=manylinux2014_x86_64 --implementation=cp --python-version=3.14 --only-binary=:all: --no-compile --target=. -r requirements.txt",
       ":zip",
     ]
   }]
 
   layers = [
-    "arn:aws:lambda:${data.aws_region.current.region}:336392948345:layer:AWSSDKPandas-Python312:18"
+    data.aws_ssm_parameter.aws_sdk_pandas_layer.value
   ]
 
   tags = var.tags
