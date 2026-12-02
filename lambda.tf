@@ -32,7 +32,7 @@ module "upload_checker" {
   function_name   = "${var.name}-${var.environment}-upload-checker"
   description     = "Lambda to check if a file has been uploaded to the S3 bucket"
   handler         = "main.handler"
-  runtime         = "python3.12"
+  runtime         = "python3.14"
   memory_size     = 1024
   timeout         = 300
   architectures   = ["x86_64"]
@@ -167,7 +167,7 @@ module "database_restore" {
   function_name   = "${var.name}-${var.environment}-database-restore"
   description     = "Lambda to restore the database from the backup files in the S3 bucket"
   handler         = "main.handler"
-  runtime         = "python3.12"
+  runtime         = "python3.14"
   memory_size     = 1024
   timeout         = 300
   architectures   = ["x86_64"]
@@ -190,7 +190,7 @@ module "database_restore" {
   source_path = [{
     path = "${path.module}/lambda_functions/database_restore/"
     commands = [
-      "pip3.12 install --platform=manylinux2014_x86_64 --only-binary=:all: --no-compile --target=. -r requirements.txt",
+      "python3 -m pip install --platform=manylinux2014_x86_64 --implementation=cp --python-version=3.14 --only-binary=:all: --no-compile --target=. -r requirements.txt",
       ":zip",
     ]
   }]
@@ -206,7 +206,7 @@ module "database_restore_status" {
   function_name   = "${var.name}-${var.environment}-database-restore-status"
   description     = "Lambda to check the status of the database restore from S3"
   handler         = "main.handler"
-  runtime         = "python3.12"
+  runtime         = "python3.14"
   memory_size     = 1024
   timeout         = 300
   architectures   = ["x86_64"]
@@ -228,7 +228,7 @@ module "database_restore_status" {
   source_path = [{
     path = "${path.module}/lambda_functions/database_restore_status/"
     commands = [
-      "pip3.12 install --platform=manylinux2014_x86_64 --only-binary=:all: --no-compile --target=. -r requirements.txt",
+      "python3 -m pip install --platform=manylinux2014_x86_64 --implementation=cp --python-version=3.14 --only-binary=:all: --no-compile --target=. -r requirements.txt",
       ":zip",
     ]
   }]
@@ -244,7 +244,7 @@ module "database_export_scanner" {
   function_name   = "${var.name}-${var.environment}-database-export-scanner"
   description     = "Lambda to gather info for db export ${var.name} ${var.environment}"
   handler         = "main.handler"
-  runtime         = "python3.12"
+  runtime         = "python3.14"
   memory_size     = 2048
   timeout         = 900
   architectures   = ["x86_64"]
@@ -268,13 +268,13 @@ module "database_export_scanner" {
   source_path = [{
     path = "${path.module}/lambda_functions/database_export_scanner/"
     commands = [
-      "pip3.12 install --platform=manylinux2014_x86_64 --only-binary=:all: --no-compile --target=. -r requirements.txt",
+      "python3 -m pip install --platform=manylinux2014_x86_64 --implementation=cp --python-version=3.14 --only-binary=:all: --no-compile --target=. -r requirements.txt",
       ":zip",
     ]
   }]
 
   layers = [
-    "arn:aws:lambda:${data.aws_region.current.region}:336392948345:layer:AWSSDKPandas-Python312:18"
+    data.aws_ssm_parameter.aws_sdk_pandas_layer.value
   ]
 
   tags = var.tags
@@ -287,7 +287,7 @@ module "database_export_processor" {
   function_name   = "${var.name}-${var.environment}-database-export-processor"
   description     = "Lambda to export data for ${var.name} ${var.environment}"
   handler         = "main.handler"
-  runtime         = "python3.12"
+  runtime         = "python3.14"
   memory_size     = var.database_export_processor_memory_size
   timeout         = 900
   architectures   = ["x86_64"]
@@ -311,13 +311,13 @@ module "database_export_processor" {
   source_path = [{
     path = "${path.module}/lambda_functions/database_export/"
     commands = [
-      "pip3.12 install --platform=manylinux2014_x86_64 --only-binary=:all: --no-compile --target=. -r requirements.txt",
+      "python3 -m pip install --platform=manylinux2014_x86_64 --implementation=cp --python-version=3.14 --only-binary=:all: --no-compile --target=. -r requirements.txt",
       ":zip",
     ]
   }]
 
   layers = [
-    "arn:aws:lambda:${data.aws_region.current.region}:336392948345:layer:AWSSDKPandas-Python312:18"
+    data.aws_ssm_parameter.aws_sdk_pandas_layer.value
   ]
 
   tags = var.tags
@@ -331,7 +331,7 @@ module "export_validation_rowcount_updater" {
   function_name   = "${var.name}-${var.environment}-export-validation-rowcount-updater"
   description     = "Lambda to update export validation iceberg table"
   handler         = "main.handler"
-  runtime         = "python3.12"
+  runtime         = "python3.14"
   memory_size     = 2048
   timeout         = 900
   architectures   = ["x86_64"]
@@ -357,7 +357,7 @@ module "export_validation_rowcount_updater" {
   }]
 
   layers = [
-    "arn:aws:lambda:${data.aws_region.current.region}:336392948345:layer:AWSSDKPandas-Python312:18"
+    data.aws_ssm_parameter.aws_sdk_pandas_layer.value
   ]
 
   tags = var.tags
@@ -371,7 +371,7 @@ module "transform_output" {
   function_name   = "${var.name}-${var.environment}-transform-output"
   description     = "Lambda to transform the output for table validation"
   handler         = "main.handler"
-  runtime         = "python3.12"
+  runtime         = "python3.14"
   memory_size     = 2048
   timeout         = 900
   architectures   = ["x86_64"]
@@ -387,7 +387,7 @@ module "transform_output" {
   }]
 
   layers = [
-    "arn:aws:lambda:${data.aws_region.current.region}:336392948345:layer:AWSSDKPandas-Python312:18"
+    data.aws_ssm_parameter.aws_sdk_pandas_layer.value
   ]
 
   tags = var.tags
@@ -403,7 +403,7 @@ module "database_views_scanner" {
   function_name   = "${var.name}-${var.environment}-database-views-scanner"
   description     = "Lambda to get the views from the database"
   handler         = "main.handler"
-  runtime         = "python3.12"
+  runtime         = "python3.14"
   memory_size     = 2048
   timeout         = 900
   architectures   = ["x86_64"]
@@ -424,13 +424,13 @@ module "database_views_scanner" {
   source_path = [{
     path = "${path.module}/lambda_functions/database_views_scanner/"
     commands = [
-      "pip3.12 install --platform=manylinux2014_x86_64 --only-binary=:all: --no-compile --target=. -r requirements.txt",
+      "python3 -m pip install --platform=manylinux2014_x86_64 --implementation=cp --python-version=3.14 --only-binary=:all: --no-compile --target=. -r requirements.txt",
       ":zip",
     ]
   }]
 
   layers = [
-    "arn:aws:lambda:${data.aws_region.current.region}:336392948345:layer:AWSSDKPandas-Python312:18"
+    data.aws_ssm_parameter.aws_sdk_pandas_layer.value
   ]
 
   tags = var.tags
