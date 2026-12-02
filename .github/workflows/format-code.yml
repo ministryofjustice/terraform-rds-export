@@ -14,7 +14,7 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - name: Run format-code action
-        uses: ministryofjustice/modernisation-platform-github-actions/format-code@e871a076bef153a7d88291992f745cff81b54443 # v6.5.1
+        uses: ministryofjustice/modernisation-platform-github-actions/format-code@95a3313033d7a4e8c8c651140b8eec3c93dfeb21 # v6.5.2
         with:
           ignore_files: "README.md"
       - name: Run signed-commit action
