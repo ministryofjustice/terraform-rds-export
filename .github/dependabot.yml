@@ -6,6 +6,8 @@ updates:
       interval: "daily"
     cooldown:
       default-days: 7
+    ignore:
+      - dependency-name: "hashicorp/*"
   - package-ecosystem: "github-actions"
     directory: "/"
     schedule:
